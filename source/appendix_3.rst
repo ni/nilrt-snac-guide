@@ -231,3 +231,36 @@ SNAC, iptables is untested and unsupported.
 
 NI Linux RT does not support filtering by DNS hostnames; hosts can only
 be filtered by IP address.
+
+.. _mdns-limitation:
+
+Under SNAC, hosts cannot find the target with mDNS (multicast DNS). NI
+Linux RT still runs the Avahi mDNS daemon, and NI services still
+register their mDNS records, but no host receives them:
+
+* The ``public-in`` and ``public-out`` policies do not allow the
+  ``mdns`` service (``5353/udp``), so mDNS queries from the local
+  network get no answer.
+* The WireGuard interface ``wglv0`` is a point-to-point interface that
+  does not support multicast, so Avahi does not use it.
+
+As a result, ``<hostname>.local`` names do not resolve, and NI
+discovery does not find the target. This affects NI Hardware Manager
+and adding a target to a LabVIEW project by discovery. Add the
+target by its IPv4 address instead, or by a hostname that your site's
+DNS resolves. Through the WireGuard tunnel, use the target's WireGuard
+address (see
+:ref:`appendix-2--connect-the-labview-host-and-nilrt-system-using-wireguard`).
+
+To know the target's IPv4 address on the local network, do one or more
+of the following:
+
+* Record the address before you run ``nilrt-snac configure``, for
+  example from the output of ``ip addr``.
+* Give the target a static IP address, or a DHCP reservation on your
+  DHCP server, so that the address does not change.
+* Look up the target's current address in your DHCP server's lease
+  table.
+
+Support for mDNS-based discovery under SNAC is being considered for a
+future release.
