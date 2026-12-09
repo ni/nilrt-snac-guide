@@ -264,6 +264,7 @@ On the host system:
 
     #. Open the 'Edit' menu and select 'Add Hardware'.
     #. Add your hardware by discovery, hostname, or ipv4 address.
+       Discovery and ``.local`` hostnames work only until the device is configured for SNAC (see :ref:`mDNS limitations <mdns-limitation>`).
 
 #.  Select your device in the drop-down menu.
 #.  When NI Hardware Manager prompts you to set a ``root`` account password, enter a strong password known only to your system maintainers.
@@ -439,6 +440,10 @@ Run the nilrt-snac configuration tool
 
         opkg install nilrt-snac
 
+#.  Record the device's IPv4 address, for example from the output of ``ip addr``.
+    After configuration, the device cannot be found by discovery or by its ``.local`` hostname.
+    Use its IPv4 address, or a hostname that your site's DNS resolves, to reconnect (see :ref:`mDNS limitations <mdns-limitation>`).
+
 #.  Run the nilrt-snac tool.
 
     .. code-block:: bash
@@ -461,6 +466,7 @@ Run the nilrt-snac configuration tool
 #.  Reconnect to the NILRT device in NIHM.
 
     #. Click 'Reconnect' or select your device in the drop-down menu.
+       If you added the device by discovery or by its ``.local`` hostname, add it again by the IPv4 address you recorded.
     #. When prompted, login as ``root`` with the password you previously configured.
     #. This confirms the host system is able to still communicate with the NILRT device.
 

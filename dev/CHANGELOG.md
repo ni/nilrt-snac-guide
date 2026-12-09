@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* Documented in Appendix 3 that mDNS discovery and `.local` hostnames do not work on a SNAC-configured target, and how to reach the target by IPv4 address instead.
+* Documented in Appendix 3 that mDNS discovery and `.local` hostnames do not work on a SNAC-configured target, and how to reach the target by IPv4 address instead. Appendix 1 now notes the limitation where it adds the device to NI Hardware Manager.
 
 
 ## [3.2.0] - 2026-09-29
