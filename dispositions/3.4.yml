@@ -11,6 +11,7 @@
   status: not_applicable
   disposition:
   - Secure configuration management is responsibility of the system owner.
+  - To monitor configuration changes, system owners can use ``nilrt-snac verify``, which reports where the system no longer matches the SNAC configuration, and the AIDE file integrity monitor, which reports changes to system files that were made outside of ``opkg`` (see :ref:`Appendix 5 <appendix-5-aide>`).
 3.4.4:
   status: not_applicable
   disposition:
@@ -24,10 +25,12 @@
   disposition:
   - NILRT + SNAC defines the minimal set of services necessary for system operation
   - NI publishes a list of ports used by its drivers and protocols ("`Configuring Software and Hardware Firewalls to Support NI Products <https://www.ni.com/en/support/security/configuring-software-and-hardware- firewalls-to-support-national-.html>`__"), system owners can configure the system firewall to let through the ports/traffic needed for specific applications.
+  - Under SNAC, services declared by installed NI software in ``/etc/ni/firewall/open.d`` are reachable outside the WireGuard tunnel. System owners should review them along with the other enabled services (see :ref:`snac-firewall-declared-services`).
 3.4.8:
   status: end_user
   disposition:
   - NI Linux RT only allows package installation by superusers. Package installations are restricted to the NILRT feed, but additional packages can be installed by the user by building code packages within the NILRT environment.
+  - SNAC installs the ``nilrt-snac-conflicts`` package, which keeps ``opkg`` from installing packages that SNAC forbids, and ``nilrt-snac verify`` fails if it is not installed. The SNAC firewall blocks outbound HTTP, so package feeds on other hosts must be served over HTTPS.
 3.4.10:
   status: implemented
   disposition:
